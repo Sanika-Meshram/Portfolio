@@ -1,0 +1,4 @@
+/* Global styles live in index.css (theme, base, components). */
+#root {
+  min-height: 100vh;
+}
