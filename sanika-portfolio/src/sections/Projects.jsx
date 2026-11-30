@@ -12,12 +12,12 @@ const projectCategories = [
 
 const projects = [
   {
-    title: "Frontend Project",
+    title: " Portfolio Website",
     category: "Frontend",
     description:
-      "A responsive web application designed with a clean interface and user-friendly experience.",
-    technologies: ["HTML", "CSS", "JavaScript", "React"],
-    github: "https://github.com/Sanika-Meshram",
+      "A responsive personal portfolio website using React.js and Tailwind CSS to showcase my skills, projects, experience, and certifications.",
+    technologies: ["HTML", " Tailwind CSS", "JavaScript", "React"],
+    github: "https://github.com/Sanika-Meshram/Portfolio",
   },
   {
     title: "ShopEase – E-commerce Application",
@@ -25,7 +25,7 @@ const projects = [
     description:
       "A full-stack e-commerce application with product management, user authentication, and REST API integration.",
     technologies: ["React", "Java", "Spring Boot", "MySQL", "JWT"],
-    github: "https://github.com/Sanika-Meshram",
+    github: "https://github.com/Sanika-Meshram/Ecommrce-excellar-project",
   },
   {
     title: "FinTrack Pro – Expense Manager",
@@ -33,7 +33,7 @@ const projects = [
     description:
       "An expense and recurring payment management application with expense anomaly detection and spending insights.",
     technologies: ["React", "Spring Boot", "MySQL", "Python", "Machine Learning"],
-    github: "https://github.com/Sanika-Meshram",
+    github: "https://github.com/Sanika-Meshram/FinTrack-FullStcak",
   },
   {
     title: "COVID-19 Impact Analysis",
@@ -41,7 +41,7 @@ const projects = [
     description:
       "Analyzed global COVID-19 data to explore confirmed cases, recoveries, deaths, and vaccination trends using interactive visualizations.",
     technologies: ["Python", "Pandas", "Google Colab", "Plotly"],
-    github: "https://github.com/Sanika-Meshram",
+    github: "https://github.com/Sanika-Meshram/Covid19-DataAnalysis",
   },
   {
     title: "Lok Sabha Election 2024 Dashboard",
@@ -49,7 +49,7 @@ const projects = [
     description:
       "An interactive Power BI dashboard analyzing Maharashtra election results, party performance, constituency winners, and vote shares.",
     technologies: ["Power BI", "Data Visualization", "Data Analysis"],
-    github: "https://github.com/Sanika-Meshram",
+    github: "https://github.com/Sanika-Meshram/LokSabha-ElectionAnalysis",
   },
   {
     title: "E-commerce Sales Dashboard",
@@ -57,7 +57,7 @@ const projects = [
     description:
       "An interactive dashboard presenting e-commerce sales performance, revenue trends, and business insights.",
     technologies: ["Power BI", "Excel", "Data Analysis"],
-    github: "https://github.com/Sanika-Meshram",
+    github: "https://github.com/Sanika-Meshram/E-Commerce-Dashboard",
   },
 ];
 
