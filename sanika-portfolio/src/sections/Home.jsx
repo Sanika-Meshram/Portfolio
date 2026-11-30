@@ -7,7 +7,7 @@ const socialLinks = [
     icon: "linkedin",
   },
   { label: "GitHub", href: "https://github.com/Sanika-Meshram", icon: "github" },
-  { label: "Email", href: "mailto:sanikameshram1884@gmail.com", icon: "mail" },
+  { label: "Email", href: "mailto:sanika26m@gmail.com", icon: "mail" },
 ];
 
 function Home() {
@@ -46,16 +46,18 @@ function Home() {
             className="hero-in mt-6 max-w-xl text-xl font-semibold leading-snug text-lilac md:text-2xl"
             style={{ "--i": 2 }}
           >
-            Aspiring Data Analyst &amp; Java Full Stack Developer
+            Aspiring Java Full Stack Developer &amp; Data Analyst
           </h2>
 
           <p
             className="hero-in mt-5 max-w-xl text-base leading-8 text-white/70 lg:text-lg"
             style={{ "--i": 3 }}
           >
-            I enjoy transforming data into meaningful insights and building
-            interactive web applications. I am passionate about learning new
-            technologies and creating solutions that make a difference.
+            I approach technology through two complementary perspectives: 
+            engineering applications that solve practical problems and 
+            interpreting data to reveal insights that drive better decisions.
+             My technical interests encompass Java full-stack development, 
+             application architecture, database management, and analytical problem-solving.
           </p>
 
           <div
@@ -71,12 +73,7 @@ function Home() {
               Download Resume
             </a>
 
-            <a
-              href="#projects"
-              className="inline-flex items-center rounded-full border border-white/25 px-7 py-3.5 font-semibold text-white transition-colors duration-200 hover:border-white hover:bg-white/10"
-            >
-              View Projects
-            </a>
+            
           </div>
 
           <div
