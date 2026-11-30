@@ -1,5 +1,7 @@
-
 import { useState } from "react";
+import Icon from "../components/Icon";
+import SectionHeading from "../components/SectionHeading";
+import Tabs from "../components/Tabs";
 
 const projectCategories = [
   "Frontend",
@@ -64,110 +66,122 @@ const projects = [
   },
 ];
 
+/* Look of each card header, by category */
+const categoryStyle = {
+  Frontend: { icon: "layout", header: "bg-iris-soft text-iris" },
+  "Full Stack": { icon: "server", header: "bg-ink text-gold" },
+  "Data Analysis": { icon: "chart", header: "bg-gold-soft text-ink" },
+};
+
+/* A link that is still "#" shows as a disabled button until you add the real URL */
+function ProjectLink({ href, children, primary }) {
+  const base =
+    "flex-1 rounded-xl px-4 py-2.5 text-center text-sm font-semibold transition-colors duration-200";
+
+  if (!href || href === "#") {
+    return (
+      <span
+        aria-disabled="true"
+        title="Link coming soon"
+        className={`${base} cursor-not-allowed border border-line text-muted/70`}
+      >
+        {children}
+      </span>
+    );
+  }
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${base} ${
+        primary
+          ? "bg-ink text-white hover:bg-iris"
+          : "border border-line text-iris hover:bg-iris-soft"
+      }`}
+    >
+      {children}
+    </a>
+  );
+}
+
 function Projects() {
-  const [activeCategory, setActiveCategory] = useState("Frontend");
+  const [activeCategory, setActiveCategory] = useState("Data Analysis");
+
+  const counts = Object.fromEntries(
+    projectCategories.map((category) => [
+      category,
+      projects.filter((project) => project.category === category).length,
+    ])
+  );
 
   const filteredProjects = projects.filter(
     (project) => project.category === activeCategory
   );
 
   return (
-    <section
-      id="projects"
-      className="w-full py-16 md:py-20 bg-gradient-to-b from-[#F3EDFF] to-[#FAF8FF]"
-    >
+    <section id="projects" className="section bg-paper">
       <div className="section-container">
+        <SectionHeading title="Projects">
+          A collection of projects showcasing my skills in frontend
+          development, full-stack development, and data analysis.
+        </SectionHeading>
 
-        {/* Section Heading */}
-        <div className="text-center mb-10">
-          <p className="text-xs font-semibold tracking-widest uppercase text-[#8B5CF6] mb-2">
-            My Recent Work
-          </p>
+        <Tabs
+          items={projectCategories}
+          value={activeCategory}
+          onChange={setActiveCategory}
+          counts={counts}
+        />
 
-          <h2 className="text-3xl md:text-4xl font-bold text-[#30264A]">
-            My <span className="text-[#8B5CF6]">Projects</span>
-          </h2>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {filteredProjects.map((project) => {
+            const style = categoryStyle[project.category];
 
-          <div className="w-16 h-1 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#D8B4FE] mx-auto mt-4"></div>
-
-          <p className="text-sm text-[#81758F] mt-5 max-w-2xl mx-auto leading-7">
-            A collection of projects showcasing my skills in frontend
-            development, full-stack development, and data analysis.
-          </p>
-        </div>
-
-        {/* Category Tabs */}
-        <div className="flex flex-wrap justify-center gap-3 mb-10">
-          {projectCategories.map((category) => (
-            <button
-              key={category}
-              onClick={() => setActiveCategory(category)}
-              className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
-                activeCategory === category
-                  ? "bg-[#8B5CF6] text-white shadow-md"
-                  : "bg-white text-[#625875] border border-[#E9DFFA] hover:bg-[#F0E9FF]"
-              }`}
-            >
-              {category}
-            </button>
-          ))}
-        </div>
-
-        {/* Project Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProjects.map((project, index) => (
-            <div
-              key={index}
-              className="bg-white/90 border border-[#E9DFFA] rounded-2xl p-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col"
-            >
-              <div className="mb-4">
-                <span className="text-xs font-semibold text-[#8B5CF6] bg-[#F0E9FF] px-3 py-1.5 rounded-full">
-                  {project.category}
-                </span>
-              </div>
-
-              <h3 className="text-lg font-bold text-[#30264A] mb-3">
-                {project.title}
-              </h3>
-
-              <p className="text-sm leading-7 text-[#625875] mb-5 flex-grow">
-                {project.description}
-              </p>
-
-              <div className="flex flex-wrap gap-2 mb-6">
-                {project.technologies.map((technology, techIndex) => (
-                  <span
-                    key={techIndex}
-                    className="text-xs px-2.5 py-1.5 rounded-lg bg-[#F7F3FF] text-[#625875] border border-[#E9DFFA]"
-                  >
-                    {technology}
+            return (
+              <article
+                key={project.title}
+                className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white transition-shadow duration-200 hover:shadow-xl hover:shadow-iris/10"
+              >
+                <div className={`flex items-center justify-between px-6 py-5 ${style.header}`}>
+                  <span className="rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-ink">
+                    {project.category}
                   </span>
-                ))}
-              </div>
+                  <Icon name={style.icon} className="size-8 opacity-80" />
+                </div>
 
-              <div className="flex gap-3 mt-auto">
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 text-center text-sm font-medium px-4 py-2.5 rounded-lg bg-[#30264A] text-white hover:bg-[#49366D] transition-colors"
-                >
-                  GitHub
-                </a>
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="mb-3 text-xl font-bold leading-snug">
+                    {project.title}
+                  </h3>
 
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 text-center text-sm font-medium px-4 py-2.5 rounded-lg border border-[#D8C7F5] text-[#7C3AED] hover:bg-[#F0E9FF] transition-colors"
-                >
-                  Live Demo
-                </a>
-              </div>
-            </div>
-          ))}
+                  <p className="mb-5 flex-1 text-sm leading-7">
+                    {project.description}
+                  </p>
+
+                  <ul className="mb-6 flex flex-wrap gap-2">
+                    {project.technologies.map((technology) => (
+                      <li
+                        key={technology}
+                        className="rounded-lg border border-line bg-mist px-2.5 py-1.5 text-xs font-medium text-ink-2"
+                      >
+                        {technology}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex gap-3">
+                    <ProjectLink href={project.github} primary>
+                      GitHub
+                    </ProjectLink>
+                    <ProjectLink href={project.demo}>Live Demo</ProjectLink>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
-
       </div>
     </section>
   );

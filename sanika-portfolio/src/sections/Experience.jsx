@@ -1,5 +1,7 @@
-
 import { useState } from "react";
+import Icon from "../components/Icon";
+import SectionHeading from "../components/SectionHeading";
+import Tabs from "../components/Tabs";
 
 const experienceCategories = ["Internships", "Virtual Internships"];
 
@@ -32,88 +34,59 @@ function Experience() {
   );
 
   return (
-    <section
-      id="experience"
-      className="w-full py-16 md:py-20 bg-[#FAF8FF]"
-    >
+    <section id="experience" className="section bg-mist">
       <div className="section-container">
+        <SectionHeading title="Work experience">
+          My internship experiences and virtual programs that have contributed
+          to my professional development.
+        </SectionHeading>
 
-        {/* Section Heading */}
-        <div className="text-center mb-10">
-          <p className="text-xs font-semibold tracking-widest uppercase text-[#8B5CF6] mb-2">
-            My Professional Journey
-          </p>
+        <Tabs
+          items={experienceCategories}
+          value={activeCategory}
+          onChange={setActiveCategory}
+        />
 
-          <h2 className="text-3xl md:text-4xl font-bold text-[#30264A]">
-            Work <span className="text-[#8B5CF6]">Experience</span>
-          </h2>
-
-          <div className="w-16 h-1 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#D8B4FE] mx-auto mt-4"></div>
-
-          <p className="text-sm text-[#81758F] mt-5 max-w-2xl mx-auto leading-7">
-            My internship experiences and virtual programs that have
-            contributed to my professional development.
-          </p>
-        </div>
-
-        {/* Category Tabs */}
-        <div className="flex flex-wrap justify-center gap-3 mb-10">
-          {experienceCategories.map((category) => (
-            <button
-              key={category}
-              onClick={() => setActiveCategory(category)}
-              className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
-                activeCategory === category
-                  ? "bg-[#8B5CF6] text-white shadow-md"
-                  : "bg-white text-[#625875] border border-[#E9DFFA] hover:bg-[#F0E9FF]"
-              }`}
+        <div className="flex flex-col gap-6">
+          {filteredExperiences.map((experience) => (
+            <article
+              key={experience.title}
+              className="grid overflow-hidden rounded-3xl border border-line bg-white md:grid-cols-[17rem_1fr]"
             >
-              {category}
-            </button>
-          ))}
-        </div>
+              {/* Who / when */}
+              <div className="flex flex-col gap-4 bg-ink p-7 text-white md:p-8">
+                <span className="grid size-12 place-items-center rounded-xl bg-white/10 text-gold">
+                  <Icon name="briefcase" className="size-6" />
+                </span>
 
-        {/* Experience Cards */}
-        <div className="max-w-3xl mx-auto flex flex-col gap-6">
-          {filteredExperiences.map((experience, index) => (
-            <div
-              key={index}
-              className="bg-white/90 border border-[#E9DFFA] rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-lg transition-all duration-300"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5">
                 <div>
-                  <h3 className="text-lg font-bold text-[#30264A]">
-                    {experience.title}
-                  </h3>
-
-                  <p className="text-sm font-medium text-[#8B5CF6] mt-1">
+                  <p className="text-lg font-bold text-white">
                     {experience.organization}
                   </p>
+                  <p className="mt-1 text-sm text-lilac">{experience.duration}</p>
                 </div>
-
-                <span className="text-xs font-medium text-[#7C3AED] bg-[#F0E9FF] px-3 py-2 rounded-full w-fit">
-                  {experience.duration}
-                </span>
               </div>
 
-              <p className="text-sm leading-7 text-[#625875] mb-5">
-                {experience.description}
-              </p>
+              {/* What */}
+              <div className="p-7 md:p-8">
+                <h3 className="mb-4 text-2xl font-bold">{experience.title}</h3>
 
-              <div className="flex flex-wrap gap-2">
-                {experience.technologies.map((technology, techIndex) => (
-                  <span
-                    key={techIndex}
-                    className="text-xs px-3 py-1.5 rounded-lg bg-[#F7F3FF] text-[#625875] border border-[#E9DFFA]"
-                  >
-                    {technology}
-                  </span>
-                ))}
+                <p className="mb-6 leading-8">{experience.description}</p>
+
+                <ul className="flex flex-wrap gap-2">
+                  {experience.technologies.map((technology) => (
+                    <li
+                      key={technology}
+                      className="rounded-lg border border-line bg-mist px-3 py-1.5 text-sm font-medium text-ink-2"
+                    >
+                      {technology}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
+            </article>
           ))}
         </div>
-
       </div>
     </section>
   );

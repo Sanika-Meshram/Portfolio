@@ -1,9 +1,9 @@
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Icon from "./Icon";
 
 const navigationLinks = [
   { name: "Home", href: "#home" },
-  { name: "About Me", href: "#about" },
+  { name: "About", href: "#about" },
   { name: "Skills", href: "#skills" },
   { name: "Projects", href: "#projects" },
   { name: "Experience", href: "#experience" },
@@ -13,61 +13,114 @@ const navigationLinks = [
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [active, setActive] = useState("home");
+
+  // Highlight the link of the section currently on screen
+  useEffect(() => {
+    const sections = navigationLinks
+      .map((link) => document.querySelector(link.href))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <nav className="w-full bg-[#FAF8FF]">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 py-5 flex items-center justify-between">
-
-        <a
-          href="#home"
-          className="text-2xl font-bold text-[#7651C9] tracking-wide"
-        >
-          Sanika<span className="text-[#B69AE8]">.</span>
+    <header className="on-dark sticky top-0 z-50 border-b border-white/10 bg-ink/90 backdrop-blur-md">
+      <nav
+        className="section-container flex h-16 items-center justify-between"
+        aria-label="Main navigation"
+      >
+        <a href="#home" className="font-display text-xl font-bold text-white">
+          Sanika<span className="text-gold">.</span>
         </a>
 
-        <div className="relative">
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            aria-expanded={isOpen}
-            className="flex items-center gap-3 px-5 py-2.5
-            rounded-full border border-[#DCCCF7]
-            text-[#6545A8] font-medium
-            hover:bg-[#EEE7FC] transition-all duration-300"
-          >
-            Explore
-
-            <span className={`text-xs transition-transform duration-300 ${
-              isOpen ? "rotate-180" : ""
-            }`}>
-              ▼
-            </span>
-          </button>
-
-          {isOpen && (
-            <div className="absolute right-0 mt-3 w-56
-            bg-white rounded-2xl shadow-xl
-            border border-[#E9DFFA] p-2 z-50">
-
-              {navigationLinks.map((link) => (
+        {/* Desktop links */}
+        <ul className="hidden items-center gap-1 lg:flex">
+          {navigationLinks.map((link) => {
+            const isActive = active === link.href.slice(1);
+            return (
+              <li key={link.name}>
                 <a
-                  key={link.name}
                   href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="block px-4 py-3 rounded-xl
-                  text-gray-700 text-sm
-                  hover:bg-[#F1EBFC]
-                  hover:text-[#7651C9]
-                  transition-all duration-200"
+                  aria-current={isActive ? "true" : undefined}
+                  className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+                    isActive
+                      ? "bg-white/10 text-white"
+                      : "text-white/70 hover:bg-white/5 hover:text-white"
+                  }`}
                 >
                   {link.name}
                 </a>
-              ))}
-            </div>
-          )}
-        </div>
+              </li>
+            );
+          })}
+        </ul>
 
-      </div>
-    </nav>
+        <a
+          href="/resume/SanikaMeshram_Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden items-center gap-2 rounded-full border border-gold/60 px-5 py-2 text-sm font-semibold text-gold transition-colors duration-200 hover:bg-gold hover:text-ink lg:inline-flex"
+        >
+          Resume
+        </a>
+
+        {/* Mobile menu button */}
+        <button
+          type="button"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          className="grid size-10 place-items-center rounded-full border border-white/20 text-white transition-colors hover:bg-white/10 lg:hidden"
+        >
+          <Icon name={isOpen ? "close" : "menu"} className="size-5" />
+        </button>
+      </nav>
+
+      {/* Mobile menu */}
+      {isOpen && (
+        <div id="mobile-menu" className="border-t border-white/10 bg-ink lg:hidden">
+          <ul className="section-container flex flex-col gap-1 py-4">
+            {navigationLinks.map((link) => (
+              <li key={link.name}>
+                <a
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className={`block rounded-xl px-4 py-3 text-base font-medium transition-colors ${
+                    active === link.href.slice(1)
+                      ? "bg-white/10 text-white"
+                      : "text-white/70 hover:bg-white/5 hover:text-white"
+                  }`}
+                >
+                  {link.name}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a
+                href="/resume/SanikaMeshram_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 block rounded-xl bg-gold px-4 py-3 text-center text-base font-semibold text-ink"
+              >
+                Resume
+              </a>
+            </li>
+          </ul>
+        </div>
+      )}
+    </header>
   );
 }
 

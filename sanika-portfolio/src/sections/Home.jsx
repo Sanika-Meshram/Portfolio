@@ -1,143 +1,121 @@
+import Icon from "../components/Icon";
+
+const socialLinks = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/sanika-meshram-7515b2267",
+    icon: "linkedin",
+  },
+  { label: "GitHub", href: "https://github.com/Sanika-Meshram", icon: "github" },
+  { label: "Email", href: "mailto:sanikameshram1884@gmail.com", icon: "mail" },
+];
 
 function Home() {
   return (
     <section
       id="home"
-      className="w-full min-h-[calc(100vh-76px)] flex items-center
-      bg-gradient-to-br from-[#FAF8FF] via-[#F8F4FF] to-[#F2EAFE]
-      px-6 md:px-12 lg:px-16 py-16"
+      className="on-dark dot-grid relative overflow-hidden bg-ink py-16 md:py-24"
     >
-      <div className="max-w-7xl w-full mx-auto grid
-      grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center">
+      {/* Soft purple glow behind the photo */}
+      <div
+        className="pointer-events-none absolute -right-24 top-1/2 size-136 -translate-y-1/2 rounded-full bg-iris/40 blur-3xl"
+        aria-hidden="true"
+      />
 
-        {/* LEFT SIDE - INTRODUCTION */}
-        <div className="text-center md:text-left">
-
-          <p className="text-[#8B5CF6] font-semibold
-          text-base md:text-lg mb-5">
-            Hello, 
+      <div className="section-container relative grid items-center gap-14 lg:grid-cols-2 lg:gap-10">
+        {/* LEFT – introduction */}
+        <div>
+          <p
+            className="hero-in mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-sm text-white/80"
+            style={{ "--i": 0 }}
+          >
+            <span className="size-2 rounded-full bg-gold" aria-hidden="true" />
+            Open to fresher roles
           </p>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl
-          font-bold text-[#30264A] leading-tight mb-5">
-            I'm <span className="text-[#8B5CF6]">Sanika</span>
+          <h1
+            className="hero-in text-[clamp(3.25rem,9vw,6.5rem)] font-extrabold leading-[0.95] text-white"
+            style={{ "--i": 1 }}
+          >
+            Sanika
             <br />
             Meshram
           </h1>
 
-          <h2 className="text-lg sm:text-xl lg:text-2xl
-          font-semibold text-[#7651C9] leading-snug mb-5">
-            Aspiring Data Analyst & Java Full Stack Developer
+          <h2
+            className="hero-in mt-6 max-w-xl text-xl font-semibold leading-snug text-lilac md:text-2xl"
+            style={{ "--i": 2 }}
+          >
+            Aspiring Data Analyst &amp; Java Full Stack Developer
           </h2>
 
-          <p className="text-gray-600 text-base lg:text-lg
-          leading-8 max-w-xl mx-auto md:mx-0 mb-8">
-            I enjoy transforming data into meaningful insights
-            and building interactive web applications. I am
-            passionate about learning new technologies and
-            creating solutions that make a difference.
+          <p
+            className="hero-in mt-5 max-w-xl text-base leading-8 text-white/70 lg:text-lg"
+            style={{ "--i": 3 }}
+          >
+            I enjoy transforming data into meaningful insights and building
+            interactive web applications. I am passionate about learning new
+            technologies and creating solutions that make a difference.
           </p>
 
-          {/* BUTTONS */}
-          <div className="flex flex-wrap justify-center
-          md:justify-start gap-4 mb-9">
-
+          <div
+            className="hero-in mt-9 flex flex-wrap items-center gap-4"
+            style={{ "--i": 4 }}
+          >
             <a
-              href="/resume/your-resume.pdf"
+              href="/resume/SanikaMeshram_Resume.pdf"
               download
-              className="px-7 py-3 rounded-full
-              bg-gradient-to-r from-[#8B5CF6] to-[#B69AE8]
-              text-white font-semibold shadow-md
-              hover:shadow-lg hover:-translate-y-1
-              transition-all duration-300"
+              className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 font-semibold text-ink transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ffc657]"
             >
+              <Icon name="download" className="size-5" />
               Download Resume
             </a>
 
             <a
-              href="#about"
-              className="px-7 py-3 rounded-full
-              border-2 border-[#A78BFA]
-              text-[#7651C9] font-semibold
-              hover:bg-[#EEE7FC]
-              hover:-translate-y-1
-              transition-all duration-300"
+              href="#projects"
+              className="inline-flex items-center rounded-full border border-white/25 px-7 py-3.5 font-semibold text-white transition-colors duration-200 hover:border-white hover:bg-white/10"
             >
-              Know More
+              View Projects
             </a>
-
           </div>
 
-          {/* SOCIAL LINKS */}
-          <div className="flex items-center justify-center
-          md:justify-start gap-4">
-
-            <span className="text-gray-500 text-sm font-medium">
-              Connect with me:
-            </span>
-
-            <a
-              href="https://www.linkedin.com/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              className="w-10 h-10 rounded-full bg-[#EEE7FC]
-              flex items-center justify-center
-              text-[#7651C9] font-bold
-              hover:bg-[#8B5CF6] hover:text-white
-              transition-all duration-300"
-            >
-              in
-            </a>
-
-            <a
-              href="https://github.com/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              className="w-10 h-10 rounded-full bg-[#EEE7FC]
-              flex items-center justify-center
-              text-[#7651C9] font-bold
-              hover:bg-[#8B5CF6] hover:text-white
-              transition-all duration-300"
-            >
-              GH
-            </a>
-
+          <div
+            className="hero-in mt-10 flex items-center gap-3"
+            style={{ "--i": 5 }}
+          >
+            <span className="mr-1 text-sm text-white/60">Find me on</span>
+            {socialLinks.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target={social.href.startsWith("http") ? "_blank" : undefined}
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                className="grid size-11 place-items-center rounded-full border border-white/20 text-white/80 transition-colors duration-200 hover:border-gold hover:text-gold"
+              >
+                <Icon name={social.icon} className="size-5" />
+              </a>
+            ))}
           </div>
         </div>
 
-        {/* RIGHT SIDE - PROFILE IMAGE */}
-        <div className="flex justify-center items-center">
-
-          <div className="relative w-64 h-64 sm:w-80 sm:h-80
-          lg:w-[370px] lg:h-[370px]">
-
-            {/* SOFT GLOW */}
-            <div className="absolute inset-0 rounded-full
-            bg-gradient-to-br from-[#C4A7FF] to-[#F0C9F8]
-            blur-2xl opacity-60 scale-110">
-            </div>
-
-            {/* IMAGE BORDER */}
-            <div className="relative w-full h-full rounded-full p-2
-            bg-gradient-to-br from-[#8B5CF6] to-[#E9B8F5]
-            shadow-xl">
-
+        {/* RIGHT – photo in an arch */}
+               {/* RIGHT – circular photo with gold border */}
+        <div
+          className="hero-in relative mx-auto w-full max-w-sm sm:max-w-md lg:ml-auto lg:mr-0 lg:max-w-lg"
+          style={{ "--i": 3 }}
+        >
+          <div className="rounded-full border-4 border-gold p-3">
+            <div className="aspect-square overflow-hidden rounded-full bg-ink-2">
               <img
                 src="/images/profile.png"
                 alt="Sanika Meshram"
-                className="w-full h-full object-cover
-                object-center rounded-full border-4 border-white"
+                className="size-full object-cover object-[50%_15%]"
               />
-
             </div>
-
           </div>
-
         </div>
-
-      </div>
+        </div>
     </section>
   );
 }
