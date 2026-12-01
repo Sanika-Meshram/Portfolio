@@ -42,9 +42,9 @@ function Certifications() {
   );
 
   return (
-    <section id="certifications" className="section bg-paper">
-      <div className="section-container">
-        <SectionHeading title="Certifications">
+    <section id="certifications" className="section bg-[#C9BDE0] ">
+      <div className="section-container" >
+        <SectionHeading title="Certifications ">
           Courses, certifications, and achievements that reflect my commitment
           to continuous learning.
         </SectionHeading>
@@ -56,24 +56,24 @@ function Certifications() {
           counts={counts}
         />
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 ">
           {filteredCertifications.map((certification) => (
             <a
               key={certification.title}
               href={encodeURI(`/certificates/${certification.file}`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-start gap-4 rounded-2xl border border-line bg-white p-5 transition-colors duration-200 hover:border-iris/50 hover:bg-mist"
+              className="group flex items-start gap-4 rounded-2xl border border-line bg-white p-5 transition-colors duration-200 hover:border-iris/50 hover:bg-mist hover:-translate-y-1 hover:shadow-lg"
             >
-              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-iris-soft text-iris">
+              <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-iris-soft text-iris ">
                 <Icon name="award" className="size-6" />
               </span>
 
-              <span className="min-w-0 flex-1">
+              <span className="min-w-0 flex-1 ">
                 <span className="block font-display text-base font-bold leading-snug text-ink">
                   {certification.title}
                 </span>
-                <span className="mt-1 block text-sm text-muted">
+                <span className="mt-1 block text-sm text-ink">
                   {certification.organization}
                 </span>
               </span>

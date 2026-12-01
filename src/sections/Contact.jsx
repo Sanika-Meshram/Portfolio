@@ -1,4 +1,5 @@
-import { useState } from "react";
+
+import emailjs from "@emailjs/browser";import { useState } from "react";
 import Icon from "../components/Icon";
 import SectionHeading from "../components/SectionHeading";
 
@@ -6,8 +7,8 @@ const contactLinks = [
   {
     label: "Email",
     icon: "mail",
-    text: "sanikameshram1884@gmail.com",
-    href: "mailto:sanikameshram1884@gmail.com",
+    text: "sanika26m@gmail.com",
+    href: "mailto:sanika26m@gmail.com",
   },
   {
     label: "LinkedIn",
@@ -34,6 +35,9 @@ function Contact() {
     message: "",
   });
 
+  const [isSending, setIsSending] = useState(false);
+  const [status, setStatus] = useState("");
+  
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -41,18 +45,39 @@ function Contact() {
     });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    const mailtoLink = `mailto:sanikameshram1884@gmail.com?subject=${encodeURIComponent(
-      formData.subject
-    )}&body=${encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
-    )}`;
+  setIsSending(true);
+  setStatus("");
 
-    window.location.href = mailtoLink;
-  };
+  try {
+    await emailjs.send(
+      import.meta.env.VITE_EMAILJS_SERVICE_ID,
+      import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+      {
+        from_name: formData.name,
+        from_email: formData.email,
+        subject: formData.subject,
+        message: formData.message,
+      },
+      import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+    );
 
+    setStatus("Message sent successfully!");
+    setFormData({
+      name: "",
+      email: "",
+      subject: "",
+      message: "",
+    });
+  } catch (error) {
+    console.error("Email sending failed:", error);
+    setStatus("Unable to send your message. Please try again.");
+  } finally {
+    setIsSending(false);
+  }
+};
   return (
     <section id="contact" className="section on-dark bg-ink">
       <div className="section-container">
@@ -64,11 +89,6 @@ function Contact() {
         <div className="grid gap-8 lg:grid-cols-5 lg:gap-12">
           {/* Contact information */}
           <div className="min-w-0 lg:col-span-2">
-            <p className="mb-8 leading-8 text-white/70">
-              I am open to discussing opportunities, sharing ideas, and
-              connecting with professionals. You can reach me through the
-              following platforms.
-            </p>
 
             <ul className="flex flex-col gap-3">
               {contactLinks.map((item) => (
@@ -170,11 +190,17 @@ function Contact() {
 
               <button
                 type="submit"
+                disabled={isSending}
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-iris px-6 py-3.5 font-semibold text-white transition-colors duration-200 hover:bg-iris-deep"
               >
                 <Icon name="send" className="size-5" />
-                Send message
+                 {isSending ? "Sending..." : "Send message"}
               </button>
+              {status && (
+              <p className="text-sm font-medium text-iris" role="status">
+                {status}
+              </p>
+            )}
             </form>
           </div>
         </div>

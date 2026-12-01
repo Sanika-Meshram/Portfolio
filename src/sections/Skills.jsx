@@ -1,13 +1,11 @@
+
 import Icon from "../components/Icon";
 import SectionHeading from "../components/SectionHeading";
 
-/* "featured" makes a card wider and dark – used for Data Analytics,
-   the area I'm aiming for. "wide" stretches a card across the full row. */
 const skillCategories = [
   {
     title: "Data Analytics",
     icon: "chart",
-    featured: true,
     skills: ["Python", "Pandas", "NumPy", "Power BI", "Excel", "Plotly"],
   },
   {
@@ -23,7 +21,15 @@ const skillCategories = [
   {
     title: "Backend Development",
     icon: "server",
-    skills: ["Java", "Spring Boot", "Spring MVC", "JDBC", "Hibernate", "REST APIs"],
+    skills: [
+      "Java",
+      "Spring Boot",
+      "Spring MVC",
+      "JDBC",
+      "Hibernate",
+      "REST APIs",
+      "Microservices",
+    ],
   },
   {
     title: "Databases",
@@ -46,50 +52,34 @@ function Skills() {
           programming, and data analysis.
         </SectionHeading>
 
-               <div className="flex flex-col gap-4">
-          {skillCategories.map((category) => {
-            const dark = category.featured;
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
-            return (
-              <div
-                key={category.title}
-                className={`flex flex-col gap-5 rounded-2xl p-5 md:flex-row md:items-center md:gap-8 md:p-6 ${
-                  dark ? "bg-ink text-white" : "border border-line bg-white"
-                }`}
-              >
-                {/* Category name */}
-                <div className="flex items-center gap-3 md:w-72 md:shrink-0">
-                  <span
-                    className={`grid size-11 place-items-center rounded-xl ${
-                      dark ? "bg-white/10 text-gold" : "bg-iris-soft text-iris"
-                    }`}
+          {skillCategories.map((category) => (
+            <div
+              key={category.title}
+              className="flex h-full flex-col items-center gap-5 rounded-2xl border border-line bg-[#C1AEDB] p-5 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+            >
+              <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-white/50 text-iris">
+                <Icon name={category.icon} className="size-7" />
+              </span>
+
+              <h3 className="min-h-12 text-lg font-bold text-ink">
+                {category.title}
+              </h3>
+
+              <ul className="flex flex-wrap justify-center gap-2">
+                {category.skills.map((skill) => (
+                  <li
+                    key={skill}
+                    className="rounded-xl border border-[#A88FCB] bg-[#A88FCB] px-3 py-2 text-sm font-medium text-black"
                   >
-                    <Icon name={category.icon} className="size-5" />
-                  </span>
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
-                  <h3 className={`text-lg font-bold ${dark ? "text-white" : ""}`}>
-                    {category.title}
-                  </h3>
-                </div>
-
-                {/* Skills in a horizontal row */}
-                <ul className="flex flex-wrap gap-2">
-                  {category.skills.map((skill) => (
-                    <li
-                      key={skill}
-                      className={`rounded-lg px-3.5 py-2 text-sm font-medium ${
-                        dark
-                          ? "bg-white/10 text-white"
-                          : "border border-line bg-mist text-ink-2"
-                      }`}
-                    >
-                      {skill}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
         </div>
       </div>
     </section>

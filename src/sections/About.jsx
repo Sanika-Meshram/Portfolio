@@ -13,13 +13,13 @@ function About() {
     <section id="about" className="section bg-paper">
       <div className="section-container">
         <SectionHeading title="About me">
-          A quick look at who I am, what I enjoy working on, and where I study.
+          {/* A quick look at who I am, what I enjoy working on, and where I study. */}
         </SectionHeading>
 
         <div className="grid gap-6 lg:grid-cols-5 lg:gap-8">
           {/* LEFT – story + education */}
           <div className="flex flex-col gap-6 lg:col-span-3">
-           <div className="rounded-3xl border border-line bg- p-6 md:p-8">
+           <div className="rounded-3xl border border-line bg-[#C1AEDB] p-6 md:p-8">
               <h3 className="mb-4 text-xl font-bold">Who I am</h3>      
 
               
@@ -31,8 +31,8 @@ function About() {
               </p>
 
               <p className="mb-3 text-sm leading-7">
-                My interests lie in Data Analytics and Java Full Stack
-                Development. I like exploring data, creating meaningful
+                My interests lie in Java Full Stack Development and Data Analytics . 
+                I like exploring data, creating meaningful
                 visualizations, and developing web applications.
               </p>
 
@@ -45,18 +45,18 @@ function About() {
             
 
 
-             Education 
-            <div className="rounded-3xl border border-line bg-white p-6 md:p-7">
+            <h3 className="mb-4 text-xl font-bold">Education</h3>  
+            <div className="rounded-3xl border border-line bg-[#3A245C] p-6 md:p-7">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-iris-soft text-iris">
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-iris-soft ">
                   <Icon name="graduation" className="size-6" />
                 </span>
 
                 <div className="flex-1">
-                  <h3 className="text-base font-bold md:text-lg">
+                  <h3 className="text-base font-bold text-white md:text-lg">
                     B.Tech in Computer Science and Engineering
                   </h3>
-                  <p className="mt-1 text-sm text-muted">
+                  <p className="mt-1 text-sm text-white">
                     S. B. Jain Institute of Technology, Nagpur (RTMNU)
                   </p>
                 </div>
@@ -66,6 +66,17 @@ function About() {
                 </span>
               </div>
 
+                <div className="mt-4 inline-flex items-center gap-2 rounded-xl border border-white/20 bg-[#B9A8DD]/20 px-4 py-2.5">
+              <Icon name="award" className="size-5 text-[#E8DDF5]" />
+              <div>
+                <p className="text-xs font-medium text-white/70">
+                  Academic Honors
+                </p>
+                <p className="text-sm font-bold text-white">
+                  Honors in Data Science
+                </p>
+              </div>
+            </div>
               <ul className="mt-5 flex flex-wrap gap-2 border-t border-line pt-5">
                 {academicHighlights.map((item) => (
                   <li
@@ -102,7 +113,7 @@ function About() {
               </p>
             </div>
 
-            <div className="flex-1 rounded-3xl bg-iris-soft p-6">
+            <div className="flex-1 rounded-3xl bg-[#C2A9CF] p-6">
               <span className="mb-4 grid size-11 place-items-center rounded-xl bg-white text-iris">
                 <Icon name="code" className="size-5" />
               </span>
