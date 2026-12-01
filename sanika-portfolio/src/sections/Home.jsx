@@ -65,7 +65,7 @@ function Home() {
             style={{ "--i": 4 }}
           >
             <a
-              href="/resume/SanikaMeshram_Resume.pdf"
+              href={`${import.meta.env.BASE_URL}resume/SanikaMeshram_Resume.pdf`}
               download
               className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 font-semibold text-ink transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#ffc657]"
             >
@@ -105,10 +105,10 @@ function Home() {
           <div className="rounded-full border-4 border-gold p-3">
             <div className="aspect-square overflow-hidden rounded-full bg-ink-2">
               <img
-                src="/images/profile.png"
-                alt="Sanika Meshram"
-                className="size-full object-cover object-[50%_15%]"
-              />
+                    src={`${import.meta.env.BASE_URL}images/profile.png`}
+                    alt="Sanika Meshram"
+                    className="size-full object-cover object-[50%_15%]"
+                  />
             </div>
           </div>
         </div>
