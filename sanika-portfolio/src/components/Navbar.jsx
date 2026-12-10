@@ -109,7 +109,7 @@ function Navbar() {
             ))}
             <li>
               <a
-                href="/resume/SanikaMeshram_Resume.pdf"
+                href={`${import.meta.env.BASE_URL}resume/SanikaMeshram_Resume.pdf`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-2 block rounded-xl bg-gold px-4 py-3 text-center text-base font-semibold text-ink"
