@@ -25,7 +25,7 @@ const projects = [
     description:
       "A full-stack e-commerce application with product management, user authentication, and REST API integration.",
     technologies: ["React", "Java", "Spring Boot", "MySQL", "JWT"],
-    github: "https://github.com/Sanika-Meshram/Ecommrce-excellar-project",
+    github: "https://github.com/ansh-dulewale/Ecommrce-excellar-project",
   },
   {
     title: "FinTrack Pro – Expense Manager",
