@@ -67,7 +67,7 @@ function Navbar() {
         </ul>
 
         <a
-          href="/resume/SanikaMeshram_Resume.pdf"
+          href={`${import.meta.env.BASE_URL}resume/SanikaMeshram_Resume.pdf`}
           target="_blank"
           rel="noopener noreferrer"
           className="hidden items-center gap-2 rounded-full border border-gold/60 px-5 py-2 text-sm font-semibold text-gold transition-colors duration-200 hover:bg-gold hover:text-ink lg:inline-flex"
