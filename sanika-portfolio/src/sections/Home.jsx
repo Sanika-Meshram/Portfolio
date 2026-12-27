@@ -46,7 +46,7 @@ function Home() {
             className="hero-in mt-6 max-w-xl text-xl font-semibold leading-snug text-lilac md:text-2xl"
             style={{ "--i": 2 }}
           >
-            Aspiring Java Full Stack Developer &amp; Data Analyst
+            Aspiring Java Full Stack Developer 
           </h2>
 
           <p
@@ -57,7 +57,7 @@ function Home() {
             engineering applications that solve practical problems and 
             interpreting data to reveal insights that drive better decisions.
              My technical interests encompass Java full-stack development, 
-             application architecture, database management, and analytical problem-solving.
+             application architecture, database management, and problem-solving.
           </p>
 
           <div
